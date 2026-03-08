@@ -1,64 +1,35 @@
----
-name: idea-vetter
-description: |
-  Vet app, product, or startup ideas with structured competitive research,
-  tech feasibility analysis, unit economics, legal risk, and market signal.
-  Delivers an honest Go/Caution/Pass verdict.
-
-  USE THIS SKILL FOR:
-  - "vet this app idea"
-  - "is this a good product idea"
-  - "analyze this startup concept"
-  - "should we build this"
-  - "research if anyone is doing X"
-  - "is there a market for X"
-  - "how feasible is building X"
-  - friend/colleague shared an app idea and wants honest feedback
-
-  NOT FOR:
-  - Analyzing an existing established business (use competitive-analysis)
-  - Market sizing for investment (use market-research)
-  - SEO or content strategy
-version: 1.0.0
-metadata:
-  openclaw:
-    emoji: "🔍"
-    requires:
-      bins: []
-    os: ["linux", "darwin", "win32"]
----
-
 # Idea Vetter
 
 Structured framework for vetting app, product, and startup ideas. Designed
 to cut through hype and deliver honest, research-backed assessments.
 
+Works with any AI agent platform (OpenClaw, Cowork, Codex, Claude Code, etc.)
+or as a standalone prompt framework.
+
 ## Philosophy
 
 Most idea feedback is either "great idea!" sycophancy or uninformed gut
-reaction. This skill replaces both with structured research across six
+reaction. This framework replaces both with structured research across six
 dimensions, then synthesizes an honest verdict.
 
-**Core principle: Be honest, not encouraging.** A $0 verdict that saves
+**Core principle: Be honest, not encouraging.** A clear "pass" that saves
 someone 6 months of wasted effort is more valuable than cheerful validation
-that leads to a failed product.
+that leads nowhere.
 
 ---
 
 ## How to Use
 
-When the user shares an idea (or a ChatGPT/Claude conversation about one),
-follow the research framework below. You can run this yourself or spawn a
-sub-agent with these instructions for deeper parallel research.
+When someone shares an idea (or an AI conversation about one), follow the
+research framework below.
 
-### Quick Mode (< 2 min, inline)
+### Quick Mode (< 2 min)
 For casual "is this worth exploring?" questions — run a fast pass through
 Sections 1-3 only, skip deep dives, give a preliminary verdict.
 
-### Full Mode (sub-agent, 3-5 min)
-For serious vetting — spawn a sub-agent with the full research task below.
-Use when the user says "research this" or "do a deep dive" or the idea has
-real potential worth investigating properly.
+### Full Mode (3-5 min)
+For serious vetting — work through all six sections. Use web search,
+app store searches, and community research to gather real evidence.
 
 ---
 
@@ -72,8 +43,6 @@ Search patterns (run all):
 2. `"[core concept]" site:producthunt.com`
 3. `"[core concept]" site:ycombinator.com`
 4. Check **App Store** and **Play Store** — search the concept keywords
-   - Use: `https://apps.apple.com/search?term=[keywords]`
-   - Use: web search `site:play.google.com "[concept keywords]"`
 5. `"[exact product description]" launch OR beta OR waitlist`
 
 **Output:** List of direct competitors with name, URL, what they do,
@@ -135,11 +104,10 @@ Check for:
 
 Search patterns:
 1. Search **Reddit** for the pain point: `site:reddit.com "[pain point]" OR "[desired solution]"`
-   - Or use the reddit-research skill if available
-2. Search **Hacker News** for discussions: use hackernews skill or `site:news.ycombinator.com "[concept]"`
+2. Search **Hacker News** for discussions: `site:news.ycombinator.com "[concept]"`
 3. Search **Twitter/X** for complaints or wishlists about the problem
 4. Google Trends for the problem/solution keywords
-5. Check if anyone is asking for this in forums, communities, or app review complaints
+5. Check forums, communities, or app review complaints for demand signals
 
 **Output:** Evidence of demand (or lack thereof) with links/quotes.
 
@@ -175,23 +143,23 @@ What the idea is, who it's for, and the core value proposition in plain language
 - What to validate first before going deeper
 
 ### 5. Honest Take
-A few sentences of unfiltered opinion. What ChatGPT/Claude would say
-vs. what a brutally honest advisor would say. Call out any hype that
-was in the original pitch.
+A few sentences of unfiltered opinion. What a typical AI assistant would say
+vs. what a brutally honest advisor would say. Call out any hype that was in
+the original pitch.
 
 ---
 
-## Sub-Agent Task Template
+## Task Template
 
-When spawning a sub-agent for Full Mode, use this as the task prompt
-(fill in the bracketed sections):
+When delegating research (to a sub-agent, Codex task, Cowork job, etc.),
+use this as the task prompt — fill in the bracketed section:
 
 ```
 Research and vet this product/app idea:
 
 [PASTE THE IDEA DESCRIPTION HERE]
 
-Follow the idea-vetter research framework:
+Follow the idea-vetter research framework (see SKILL.md):
 1. Direct competitor search (including App Store and Product Hunt)
 2. Adjacent/partial competitors
 3. Tech feasibility (rate each component ✅/⚠️/❌)
@@ -206,7 +174,6 @@ Then synthesize:
 - If GO/CAUTION: recommended MVP approach with realistic timeline
 - Honest take (cut through any hype in the original pitch)
 
-Use web_search, web_fetch, and any available research skills (hackernews, reddit-research).
 Be thorough but concise. Be honest — if it's already been done, say so.
 If the tech isn't ready, say that too. No sycophancy.
 ```
@@ -218,19 +185,19 @@ If the tech isn't ready, say that too. No sycophancy.
 - Use the scorecard table format for the verdict
 - Bold the final verdict (GO/CAUTION/PASS)
 - Keep the report under 2000 words — dense and actionable, not exhaustive
-- If sending via messaging (Telegram/WhatsApp): use bold and bullets, no markdown tables
 - Include source URLs for key claims
+- For chat/messaging surfaces: use bold and bullets instead of markdown tables
 
 ---
 
 ## Anti-Patterns to Watch For
 
-These are red flags in the original idea pitch that deserve extra scrutiny:
+Red flags in the original idea pitch that deserve extra scrutiny:
 
 1. **"Nobody is doing this"** — Almost never true. Search harder.
 2. **"3-6 week MVP"** for a multi-API orchestration pipeline — Probably 3-6 months.
-3. **"$3 per unit cost"** without doing the actual API math — Do the math.
+3. **"$3 per unit cost"** without actual API math — Do the math.
 4. **"Very high viral potential"** — Viral requires the output to be *good enough to share*.
 5. **"Just orchestrate APIs"** — Integration is always harder than it sounds.
-6. **AI-generated cost estimates** — ChatGPT consistently underestimates API costs. Always verify.
+6. **AI-generated cost estimates** — AI assistants consistently underestimate API costs. Always verify with real pricing pages.
 7. **Revenue projections without churn** — Subscription businesses live and die on retention.
