@@ -1,3 +1,8 @@
+---
+name: idea-vetter
+description: Vet app, product, and startup ideas with competitor, feasibility, economics, legal-risk, demand, and timing research; produce an evidence-backed GO, CAUTION, or PASS recommendation.
+---
+
 # Idea Vetter
 
 Structured framework for vetting app, product, and startup ideas. Designed
